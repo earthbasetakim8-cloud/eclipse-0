@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ECLIPSE:0 · de Gerlache Rim 2</title>
+    <script type="module" crossorigin src="./assets/index-L_fIJnil.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CPwN167a.css">
+  </head>
+  <body style="background:#07090d">
+    <!-- Açılış yazısı: oyun yüklenmezse boş sayfa yerine nedeni görünür -->
+    <div id="boot" style="position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;white-space:pre-wrap;color:#fff;background:#07090d;font:16px sans-serif">Oyun yükleniyor…</div>
+    <script>
+      function bootError(t) { var b = document.getElementById('boot'); if (b) b.textContent = 'Oyun açılamadı:\n' + t }
+      addEventListener('error', function (e) { bootError(e.message || 'Dosya yüklenemedi: ' + (e.target && (e.target.src || e.target.href))) }, true)
+      addEventListener('unhandledrejection', function (e) { bootError(String(e.reason)) })
+      var bootTimer = setInterval(function () { var s = document.getElementById('start'), b = document.getElementById('boot'); var t = document.getElementById('top'); if (b && ((s && s.childElementCount) || (t && t.childElementCount))) { b.remove(); clearInterval(bootTimer) } }, 200)
+    </script>
+    <div id="app"></div>
+    <div id="labels"></div>
+    <div id="tint"></div>
+    <div id="hud">
+      <header id="top" class="glass"></header>
+      <div id="meters" class="glass"></div>
+      <div id="notices"><div id="busy"></div><div id="alert"></div><div id="message" role="status"></div></div>
+      <nav id="rail" class="glass"></nav>
+      <aside id="earthbox" class="glass"></aside>
+      <div id="job"></div>
+      <section id="drawer" class="glass"></section>
+      <div id="bottom"><div id="guide"></div><div id="menu"></div><div id="actions" class="glass"></div></div>
+      <div id="maps" class="glass"></div>
+      <div id="corner"><div id="goal" class="glass" role="status"></div><div id="minimap" class="glass" hidden></div><div id="view"></div></div>
+      <div id="note">Yüzdeler oyun puanıdır. Kişi başı oksijen, su ve gıda tüketimi: NASA kütle dengesi. Diğer sayılar: Oyun.</div>
+    </div>
+    <svg id="leader"><line /><circle r="5" /></svg>
+    <div id="preview" hidden></div>
+    <div id="dialog" hidden></div>
+    <div id="start"></div>
+  </body>
+</html>
